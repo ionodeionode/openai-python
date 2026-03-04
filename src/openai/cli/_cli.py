@@ -1,3 +1,4 @@
+import shtab # [auto-completion]
 from __future__ import annotations
 
 import sys
@@ -119,6 +120,13 @@ def _build_parser() -> argparse.ArgumentParser:
 
     sub_tools = subparsers.add_parser("tools", help="Client side tools for convenience")
     _tools.register_commands(sub_tools, subparsers)
+
+    shtab.add_argument_to(
+        parser,
+        ["--print-completion"],
+        help="print shell completion script",
+        hidden=True,
+    )
 
     return parser
 
